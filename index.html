@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prize Vault Prototype</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="slot-panel" aria-label="Slot play panel">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">Social Casino</p>
+            <h1>Slot Play</h1>
+          </div>
+        </div>
+
+        <div class="slot-window" aria-live="polite">
+          <div class="reels" id="reels">
+            <div class="reel"><span class="slot-symbol cherry"></span></div>
+            <div class="reel"><span class="slot-symbol lemon"></span></div>
+            <div class="reel"><span class="slot-symbol melon"></span></div>
+          </div>
+          <div class="spin-readout">
+            <span id="spinLabel">Ready</span>
+            <strong id="winReadout">0</strong>
+          </div>
+        </div>
+
+        <div class="bet-board">
+          <div>
+            <span>Chips</span>
+            <strong id="chipBalance">25,000,000</strong>
+          </div>
+          <div>
+            <span>Bet</span>
+            <strong id="betAmount">1,100,000</strong>
+          </div>
+        </div>
+
+        <div class="slot-actions">
+          <button class="primary-action" id="spinButton" type="button">Spin</button>
+          <button class="secondary-action" id="cheatWinButton" type="button">Win Amount 100%</button>
+        </div>
+
+        <aside class="floating-widget" id="widgetButton" role="button" tabindex="0" aria-label="Open Prize Vault">
+          <div class="widget-arc">
+            <svg viewBox="0 0 120 80" aria-hidden="true">
+              <path class="arc-bg" d="M12 70 A48 48 0 0 1 108 70" />
+              <path class="arc-fill" id="widgetArc" d="M12 70 A48 48 0 0 1 108 70" />
+            </svg>
+            <div class="widget-core">
+              <span class="lock-mark" id="lockMark"></span>
+              <span class="quilt-star" aria-hidden="true"></span>
+            </div>
+            <b class="red-dot" id="redDot">0</b>
+          </div>
+          <button class="mini-toggle active" id="sideToggle" type="button" aria-pressed="true">
+            <span></span>
+            Active
+          </button>
+        </aside>
+      </section>
+
+    </main>
+
+    <div class="modal-layer hidden main-modal" id="mainModal" aria-hidden="true">
+      <section class="vault-shell" aria-label="Prize Vault main popup" role="dialog" aria-modal="true">
+        <div class="vault-header">
+          <button class="text-toggle active" id="mainToggle" type="button" aria-pressed="true">
+            <span></span>
+            Feature Bet
+          </button>
+          <h2>Prize Vault</h2>
+          <button class="icon-button header-help" id="helpButtonMain" type="button" aria-label="Open help">?</button>
+          <div class="header-actions">
+            <div class="time-pill">3 days</div>
+            <button class="close-button" id="mainClose" type="button" aria-label="Close">x</button>
+          </div>
+        </div>
+
+        <div class="progressive-banner">
+          <div class="coin big"></div>
+          <div>
+            <span>Progressive Jackpot</span>
+            <strong id="progressiveAmount">999,999,999</strong>
+          </div>
+        </div>
+
+        <div class="stage-rail-wrap">
+          <button class="rail-nav" id="railPrev" type="button" aria-label="Previous stage">&lt;</button>
+          <div class="stage-rail" id="stageRail" aria-label="Stage list"></div>
+          <button class="rail-nav" id="railNext" type="button" aria-label="Next stage">&gt;</button>
+        </div>
+
+        <div class="status-copy sr-status" id="vaultStatus">Win with Feature Bet active to stitch the gauge.</div>
+      </section>
+    </div>
+
+    <div class="modal-layer hidden" id="promoModal" aria-hidden="true">
+      <section class="promo-card" role="dialog" aria-modal="true" aria-label="New feature">
+        <button class="close-button" id="promoClose" type="button" aria-label="Close">x</button>
+        <div class="new-chip">New Feature</div>
+        <h2 class="promo-meta-title">Prize Vault</h2>
+        <p class="promo-overline">Progressive Jackpot</p>
+        <h2>Unfold the Cozy Jackpot Mystery</h2>
+        <p>Discover your own special quilt piece. What cozy luck might be hidden behind it?</p>
+        <div class="promo-symbols" aria-hidden="true">
+          <span class="symbol mini"></span>
+          <span class="symbol major"></span>
+          <span class="symbol progressive"></span>
+          <span class="symbol grand"></span>
+          <span class="symbol minor"></span>
+        </div>
+        <button class="primary-action" id="promoStart" type="button">Let's Go</button>
+      </section>
+    </div>
+
+    <div class="modal-layer hidden" id="pickupModal" aria-hidden="true">
+      <section class="pickup-card" role="dialog" aria-modal="true" aria-label="Pickup feature">
+        <div class="pickup-top">
+          <h2>Prize Vault</h2>
+          <button class="close-button" id="pickupClose" type="button" aria-label="Close">x</button>
+        </div>
+
+        <div class="progressive-banner pickup-jackpot">
+          <div class="coin big"></div>
+          <div>
+            <span>Progressive Jackpot</span>
+            <strong id="pickupProgressive">999,999,999</strong>
+          </div>
+        </div>
+
+        <div class="pickup-layout">
+          <aside class="pot-list" id="potList"></aside>
+          <section class="block-zone">
+            <div class="block-grid" id="blockGrid" aria-label="Pick blocks"></div>
+            <div class="guide-overlay" id="guideOverlay">
+              <strong>Pick blocks and collect symbols!</strong>
+            </div>
+            <div class="rolling-hint" id="rollingHint">Match 3 Symbols to Win</div>
+          </section>
+          <aside class="progressive-pot">
+            <div class="progressive-title">Progressive Jackpot</div>
+            <div class="progressive-meter" id="progressiveMeter">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-layer hidden" id="rewardModal" aria-hidden="true">
+      <section class="reward-card" role="dialog" aria-modal="true" aria-label="Reward">
+        <div class="quilt-burst" id="rewardSymbol"></div>
+        <p id="rewardType">Grand Jackpot</p>
+        <h2 id="rewardAmount">33,333,333</h2>
+        <button class="primary-action" id="collectReward" type="button">Collect</button>
+      </section>
+    </div>
+
+    <div class="modal-layer hidden" id="helpModal" aria-hidden="true">
+      <section class="help-card" role="dialog" aria-modal="true" aria-label="Help">
+        <button class="close-button" id="helpClose" type="button" aria-label="Close">x</button>
+        <h2>How Prize Vault Works</h2>
+        <div class="help-pages" id="helpPages"></div>
+        <div class="help-controls">
+          <button class="secondary-action" id="helpPrev" type="button">Prev</button>
+          <div class="page-dots" id="helpDots"></div>
+          <button class="secondary-action" id="helpNext" type="button">Next</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
